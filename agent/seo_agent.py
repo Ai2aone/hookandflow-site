@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-HookAndFlow Autonomous SEO Blog Agent v3.0 — Phase 4 Autopilot + Rich Visuals + Auto-Traffic Engine
+HookAndFlow Autonomous SEO Blog Agent v3.1 (Self-Healing Editor) — Phase 4 Autopilot + Rich Visuals + Auto-Traffic Engine
 Upgrades in v3.0:
   - Reads agent/config.json (enables true 100% Hands-Free AUTO_PUBLISH without editing workflow YAML)
   - Generates 3 bespoke crisp SVG visuals per article:
@@ -361,6 +361,41 @@ def call_groq_critic(draft_text: str) -> str:
     return res["choices"][0]["message"]["content"].strip()
 
 
+def self_heal_article(body_md: str, critic_feedback: str, research: str, keyword: str, diagram_tag: str, metrics_tag: str) -> str:
+    """Runs 1 automatic editorial rewrite pass when Groq flags NEEDS_EDIT or word count < 1200."""
+    prompt = f"""You are a strict senior technical editor for HookAndFlow.com.
+Revise the draft below to fix every issue flagged by our editor and expand it to 1,450-1,800 words.
+
+TARGET KEYWORD: {keyword}
+EDITOR FEEDBACK TO FIX:
+{critic_feedback}
+
+VERIFIED LIVE WEB RESEARCH (cite ONLY numbers/prices found here; delete any unverified savings % or hype):
+{research}
+
+STRICT RULES:
+1. Remove all hype phrases ("gold standard", "game-changer", "absolute sovereignty", etc.) and any unverified savings percentages or pricing claims.
+2. Expand practical implementation steps, real edge-case trade-offs, and troubleshooting so total length is 1,450-1,800 words.
+3. Keep the exact image tags verbatim:
+   - {diagram_tag}
+   - {metrics_tag}
+4. Keep clean H2 headings with subtle icons, the Markdown comparison table, Pros/Cons checklist, practical code/JSON config block, and FAQ section.
+5. Return ONLY the clean Markdown article body (no YAML frontmatter, no H1 title, no JSON wrapper, no commentary).
+
+DRAFT TO REVISE:
+{body_md}
+"""
+    healed = call_gemini(prompt, json_mode=False).strip()
+    # Strip accidental outer markdown fences if present
+    if healed.startswith("```markdown"):
+        healed = healed[len("```markdown"):].strip()
+    elif healed.startswith("```"):
+        healed = healed[3:].strip()
+    if healed.endswith("```"):
+        healed = healed[:-3].strip()
+    return healed
+
+
 def backfill_existing_posts() -> int:
     """Automatically injects bespoke Cover, Workflow Diagram, and Benchmark Chart SVGs into older text-only posts."""
     if not BACKFILL_OLD_POSTS or not BLOG_DIR.exists():
@@ -426,7 +461,7 @@ def mode_write() -> None:
     metrics_md_tag = f"![Performance Benchmark for {target['keyword']}](/images/{slug}-metrics.svg)"
 
     prompt = f"""You are a senior automation editor writing for HookAndFlow.com (US/UK/Canada solopreneurs & small teams).
-Write a publication-grade, visually scannable, 1,400-1,800 word SEO guide in crisp US English.
+Write a publication-grade, visually scannable, 1,450-1,800 word SEO guide in crisp, objective US English. STRICT EDITORIAL RULES: Never use marketing hype ("gold standard", "game-changer", "absolute sovereignty", "revolutionary"). Never invent savings percentages or promotional pricing — cite ONLY numbers explicitly present in LIVE WEB RESEARCH.
 
 TARGET KEYWORD: {target['keyword']}
 PILLAR: {target['pillar']}
@@ -471,6 +506,25 @@ STRICT OUTPUT FORMAT (return ONLY valid JSON, no markdown code fences):
     safe_faq = (draft.get("faq_json_ld") or "").replace("'", "''")
     body_md = draft.get("markdown_body", "")
     word_count = len(body_md.split())
+    healed_note = ""
+
+    if critic.upper().startswith("NEEDS_EDIT") or word_count < 1200:
+        old_wc = word_count
+        print(f"Self-Healing Editor triggered (words={old_wc}, critic={critic[:90]})...")
+        time.sleep(15)
+        try:
+            healed_md = self_heal_article(
+                body_md, critic, research, target["keyword"], diagram_md_tag, metrics_md_tag
+            )
+            if len(healed_md.split()) >= max(800, old_wc):
+                body_md = healed_md
+                word_count = len(body_md.split())
+                print(f"Self-healed draft ready ({old_wc} -> {word_count} words). Re-running Groq Editor...")
+                time.sleep(15)
+                critic = call_groq_critic(body_md)
+                healed_note = f"\n🛠️ Self-Healed: {old_wc} -> {word_count} words"
+        except Exception as e:
+            print(f"Self-healing warning (keeping original draft): {e}")
 
     # Generate 3 bespoke SVG visuals
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
@@ -527,7 +581,7 @@ faqSchema: '{safe_faq}'
             f"Title: {seo_title}\n"
             f"Words: {word_count} | Visuals: Cover + Flowchart + Benchmark Chart\n"
             f"Live URL: {live_url}\n"
-            f"Indexing: {indexnow_status}{backfill_note}\n\n"
+            f"Indexing: {indexnow_status}{backfill_note}{healed_note}\n\n"
             f"Groq Editor: {critic[:220]}\n\n"
             f"📣 Traffic Copy (Pinterest):\n{social_pin[:280]}\n\n"
             f"📣 Traffic Copy (X / LinkedIn):\n{social_post[:320]}"
