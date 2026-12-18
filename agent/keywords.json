@@ -1,0 +1,272 @@
+[
+  {
+    "id": "KW-01",
+    "keyword": "n8n vs Make vs Zapier pricing for small teams",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "Commercial",
+    "monetization_hook": "Make + VPS hosting affiliates",
+    "slug": "n8n-vs-make-vs-zapier-pricing-small-teams",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-02",
+    "keyword": "Best free Zapier alternatives with webhooks",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "Commercial",
+    "monetization_hook": "Make + n8n setup guide CTA",
+    "slug": "best-free-zapier-alternatives-webhooks",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-03",
+    "keyword": "How to self-host n8n on a budget VPS step by step",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "How-To",
+    "monetization_hook": "Hostinger / Hetzner / Railway affiliate",
+    "slug": "self-host-n8n-budget-vps-guide",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-04",
+    "keyword": "Make.com operations vs n8n executions cost breakdown",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "Comparison",
+    "monetization_hook": "Make affiliate + cost calculator sheet",
+    "slug": "make-operations-vs-n8n-executions-cost",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-05",
+    "keyword": "Free automation stack for solo freelancers under $10/month",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "Commercial",
+    "monetization_hook": "Multi-SaaS affiliate bundle",
+    "slug": "free-automation-stack-solo-freelancers",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-06",
+    "keyword": "n8n Cloud vs self-hosted n8n: hidden limits compared",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "Comparison",
+    "monetization_hook": "VPS affiliate + Gumroad backup script",
+    "slug": "n8n-cloud-vs-self-hosted-limits",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-07",
+    "keyword": "Best free webhook testing and debugging tools",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "Tool List",
+    "monetization_hook": "SaaS affiliates + Gumroad starter kit",
+    "slug": "best-free-webhook-testing-tools",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-08",
+    "keyword": "How to migrate Zapier zaps to n8n without breaking webhooks",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad migration checklist + JSON",
+    "slug": "migrate-zapier-zaps-to-n8n-guide",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-09",
+    "keyword": "Airtable vs Google Sheets as a free automation database",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "Comparison",
+    "monetization_hook": "Airtable affiliate + Sheet template",
+    "slug": "airtable-vs-google-sheets-automation-database",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-10",
+    "keyword": "Best free cron job and workflow schedulers for no-code builders",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "intent": "Tool List",
+    "monetization_hook": "Hosting + SaaS affiliates",
+    "slug": "best-free-cron-job-schedulers-no-code",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-11",
+    "keyword": "Connect Google Sheets to Telegram bot without Zapier",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad JSON workflow pack",
+    "slug": "connect-google-sheets-telegram-bot-no-zapier",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-12",
+    "keyword": "Fix n8n webhook 403 and 404 errors in production",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "Troubleshooting",
+    "monetization_hook": "VPS affiliate + debugging checklist",
+    "slug": "fix-n8n-webhook-403-404-errors",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-13",
+    "keyword": "How to handle API 429 rate limit errors in n8n and Make",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "Troubleshooting",
+    "monetization_hook": "Gumroad retry-guard template",
+    "slug": "handle-api-429-rate-limit-n8n-make",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-14",
+    "keyword": "Automate Gmail attachments to Google Drive with naming rules",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad JSON template",
+    "slug": "automate-gmail-attachments-google-drive",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-15",
+    "keyword": "Sync Stripe or Gumroad sales to Notion and Slack automatically",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "How-To",
+    "monetization_hook": "Notion affiliate + JSON bundle",
+    "slug": "sync-stripe-gumroad-sales-notion-slack",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-16",
+    "keyword": "Connect Typeform or Tally forms to Google Sheets and email alerts",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "How-To",
+    "monetization_hook": "Tally / Brevo affiliate",
+    "slug": "connect-tally-typeform-google-sheets-alerts",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-17",
+    "keyword": "Parse messy JSON and nested arrays in n8n (with examples)",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "Troubleshooting",
+    "monetization_hook": "Gumroad JSON snippets pack",
+    "slug": "parse-nested-json-arrays-n8n-examples",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-18",
+    "keyword": "Build an automated RSS to social media poster without paid tools",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "How-To",
+    "monetization_hook": "Buffer/Publer affiliate + JSON",
+    "slug": "automated-rss-to-social-media-free",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-19",
+    "keyword": "Automate client onboarding emails and folder creation in Google Workspace",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad freelance ops pack",
+    "slug": "automate-client-onboarding-google-workspace",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-20",
+    "keyword": "Fix Google OAuth token expiration in self-hosted n8n",
+    "pillar": "Pillar 2: Integrations & Error Fixes",
+    "intent": "Troubleshooting",
+    "monetization_hook": "VPS affiliate + setup guide",
+    "slug": "fix-google-oauth-token-expiration-n8n",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-21",
+    "keyword": "Gemini API vs Groq API vs OpenAI free tier limits compared",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "Comparison",
+    "monetization_hook": "API tool affiliates + rate-limit table",
+    "slug": "gemini-vs-groq-vs-openai-free-tier-limits",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-22",
+    "keyword": "How to build an AI lead qualification bot with Google Sheets",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad AI Agent JSON pack",
+    "slug": "build-ai-lead-qualification-bot-google-sheets",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-23",
+    "keyword": "Automate daily competitor news digests using Tavily and Gemini",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad digest workflow JSON",
+    "slug": "automate-competitor-news-digest-tavily-gemini",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-24",
+    "keyword": "Connect Telegram bot to Gemini API for a personal AI assistant",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad starter bot JSON",
+    "slug": "connect-telegram-bot-gemini-api-assistant",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-25",
+    "keyword": "How to prevent AI hallucinations in automated workflows with web search",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad RAG/search template",
+    "slug": "prevent-ai-hallucinations-workflows-web-search",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-26",
+    "keyword": "Build a zero-cost AI email triaging and draft reply workflow",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad Gmail AI JSON pack",
+    "slug": "zero-cost-ai-email-triaging-workflow",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-27",
+    "keyword": "Best free vector databases and memory tools for no-code AI agents",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "Comparison",
+    "monetization_hook": "Supabase/Pinecone affiliate",
+    "slug": "best-free-vector-databases-no-code-ai-agents",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-28",
+    "keyword": "Automate invoice data extraction from PDFs to Google Sheets using AI",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad accounting JSON pack",
+    "slug": "automate-pdf-invoice-extraction-google-sheets-ai",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-29",
+    "keyword": "Multi-agent critic workflow: using two LLMs to fact-check content",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad prompt + JSON pack",
+    "slug": "multi-agent-critic-workflow-two-llms",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-30",
+    "keyword": "How to track LLM token usage and API costs in Google Sheets",
+    "pillar": "Pillar 3: AI Agent & LLM Workflows",
+    "intent": "How-To",
+    "monetization_hook": "Gumroad cost-tracker Sheet",
+    "slug": "track-llm-token-usage-api-costs-google-sheets",
+    "status": "Queued"
+  }
+]
