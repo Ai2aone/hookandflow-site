@@ -1,0 +1,9 @@
+{
+  "site_url": "https://hookandflow-site.airaone4329.workers.dev",
+  "auto_publish": true,
+  "indexnow_enabled": true,
+  "indexnow_key": "7f9a3e2c8b1d4a6f9c2e5b8d1a4f7c3e",
+  "rich_visuals_enabled": true,
+  "backfill_old_posts": true,
+  "social_distribution_alerts": true
+}
