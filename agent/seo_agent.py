@@ -53,7 +53,6 @@ def send_telegram(text: str) -> None:
         http_json(url, {
             "chat_id": chat_id,
             "text": text[:4000],
-            "parse_mode": "Markdown",
             "disable_web_page_preview": False,
         }, timeout=20)
         print("Telegram notification sent.")
