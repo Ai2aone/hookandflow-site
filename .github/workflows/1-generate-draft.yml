@@ -1,0 +1,40 @@
+name: 1. Generate SEO Draft (Mon/Wed/Fri)
+
+on:
+  schedule:
+    - cron: '30 4 * * 1,3,5' # 10:00 AM IST on Mon, Wed, Fri
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  write-seo-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run HookAndFlow SEO Writer Agent
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://hookandflow.com' }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH || 'false' }}
+        run: python3 agent/seo_agent.py write
+
+      - name: Commit new draft to GitHub
+        run: |
+          git config user.name "HookAndFlow SEO Agent"
+          git config user.email "agent@hookandflow.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "Agent: Stage new SEO draft"
+          git push
