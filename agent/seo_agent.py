@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-HookAndFlow Autonomous SEO Blog Agent v3.1 (Self-Healing Editor) — Phase 4 Autopilot + Rich Visuals + Auto-Traffic Engine
+HookAndFlow Autonomous SEO Blog Agent v3.2 (Self-Healing + 100% Auto-Traffic Layer 3) — Phase 4 Autopilot + Rich Visuals + Auto-Traffic Engine
 Upgrades in v3.0:
   - Reads agent/config.json (enables true 100% Hands-Free AUTO_PUBLISH without editing workflow YAML)
   - Generates 3 bespoke crisp SVG visuals per article:
@@ -291,6 +291,136 @@ def ping_indexnow(post_url: str) -> str:
         return f"IndexNow skipped ({str(e)[:60]})"
 
 
+def rewrite_relative_images(md_text: str) -> str:
+    """Converts relative /images/... links into absolute SITE_URL/images/... for external platforms."""
+    return re.sub(r'!\[([^\]]*)\]\((/images/[^)]+)\)', rf'![\1]({SITE_URL}\2)', md_text)
+
+
+def update_rss_feed(published_list: list) -> str:
+    """Generates/updates public/rss.xml for Pinterest Native RSS Auto-Pin and feed aggregators."""
+    rss_path = ROOT / "public" / "rss.xml"
+    rss_path.parent.mkdir(parents=True, exist_ok=True)
+    items_xml = []
+    for p in published_list[:25]:
+        p_title = esc_xml(p.get("title", "HookAndFlow Guide"))
+        p_url = esc_xml(p.get("url", SITE_URL))
+        p_desc = esc_xml(p.get("description") or f"Verified 2026 automation blueprint for {p.get('keyword', 'small teams')} on HookAndFlow.")
+        p_slug = p_url.rstrip("/").split("/")[-1]
+        p_img = esc_xml(f"{SITE_URL}/images/{p_slug}-cover.svg")
+        p_date = p.get("date", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+        try:
+            dt = datetime.strptime(p_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            pub_rfc = dt.strftime("%a, %d %b %Y 04:30:00 +0000")
+        except Exception:
+            pub_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+        items_xml.append(f"""    <item>
+      <title>{p_title}</title>
+      <link>{p_url}</link>
+      <guid isPermaLink="true">{p_url}</guid>
+      <description>{p_desc}</description>
+      <pubDate>{pub_rfc}</pubDate>
+      <enclosure url="{p_img}" type="image/svg+xml" />
+    </item>""")
+
+    rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HookAndFlow — No-Code &amp; AI Workflow Automation</title>
+    <link>{esc_xml(SITE_URL)}</link>
+    <description>Practical n8n, Make, webhook, and AI automation blueprints for solopreneurs and small teams.</description>
+    <language>en-us</language>
+    <atom:link href="{esc_xml(SITE_URL)}/rss.xml" rel="self" type="application/rss+xml" />
+{chr(10).join(items_xml)}
+  </channel>
+</rss>
+"""
+    rss_path.write_text(rss_xml, encoding="utf-8")
+    print(f"Updated {rss_path} with {len(items_xml)} items.")
+    return f"{SITE_URL}/rss.xml"
+
+
+def crosspost_devto(title: str, body_md: str, live_url: str, pillar: str) -> str:
+    """100% automatic cross-post to Dev.to with canonical_url backlink to HookAndFlow."""
+    api_key = os.environ.get("DEVTO_API_KEY", "").strip()
+    if not api_key:
+        return "Dev.to: skipped (add DEVTO_API_KEY secret to enable)"
+    tags = ["automation", "ai", "productivity", "nocode"]
+    if "Pillar 2" in (pillar or ""):
+        tags = ["webhooks", "api", "automation", "tutorial"]
+    elif "Pillar 3" in (pillar or ""):
+        tags = ["ai", "llm", "automation", "agents"]
+
+    abs_body = rewrite_relative_images(body_md)
+    footer = f"\n\n---\n*Originally published with interactive templates and verified 2026 benchmarks at [HookAndFlow]({live_url}).*"
+    try:
+        res = http_json(
+            "https://dev.to/api/articles",
+            {
+                "article": {
+                    "title": title[:120],
+                    "published": True,
+                    "body_markdown": abs_body + footer,
+                    "tags": tags[:4],
+                    "canonical_url": live_url,
+                }
+            },
+            headers={"api-key": api_key},
+            timeout=30,
+            retries=2,
+        )
+        url = res.get("url", "published")
+        print(f"Dev.to auto-crossposted: {url}")
+        return f"Dev.to LIVE: {url}"
+    except Exception as e:
+        print(f"Dev.to warning (non-blocking): {e}")
+        return f"Dev.to warning: {str(e)[:80]}"
+
+
+def crosspost_hashnode(title: str, body_md: str, live_url: str) -> str:
+    """100% automatic cross-post to Hashnode GraphQL API with originalArticleURL backlink."""
+    token = os.environ.get("HASHNODE_TOKEN", "").strip()
+    pub_id = os.environ.get("HASHNODE_PUB_ID", "").strip()
+    if not token or not pub_id:
+        return "Hashnode: skipped (optional)"
+    abs_body = rewrite_relative_images(body_md)
+    footer = f"\n\n---\n*Originally published at [HookAndFlow]({live_url}).*"
+    mutation = """
+    mutation PublishPost($input: PublishPostInput!) {
+      publishPost(input: $input) {
+        post { id url }
+      }
+    }
+    """
+    try:
+        res = http_json(
+            "https://gql.hashnode.com/",
+            {
+                "query": mutation,
+                "variables": {
+                    "input": {
+                        "title": title[:120],
+                        "contentMarkdown": abs_body + footer,
+                        "publicationId": pub_id,
+                        "originalArticleURL": live_url,
+                        "tags": [
+                            {"slug": "automation", "name": "Automation"},
+                            {"slug": "ai", "name": "AI"},
+                        ],
+                    }
+                },
+            },
+            headers={"Authorization": token},
+            timeout=30,
+            retries=2,
+        )
+        post_url = ((res.get("data") or {}).get("publishPost") or {}).get("post", {}).get("url", "published")
+        print(f"Hashnode auto-crossposted: {post_url}")
+        return f"Hashnode LIVE: {post_url}"
+    except Exception as e:
+        print(f"Hashnode warning (non-blocking): {e}")
+        return f"Hashnode warning: {str(e)[:80]}"
+
+
 def send_telegram(text: str) -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -567,6 +697,7 @@ faqSchema: '{safe_faq}'
         KEYWORDS_FILE.write_text(json.dumps(keywords, indent=2), encoding="utf-8")
         published.insert(0, {
             "title": seo_title,
+            "description": draft.get("meta_description", ""),
             "url": live_url,
             "keyword": target["keyword"],
             "pillar": target["pillar"],
@@ -574,17 +705,21 @@ faqSchema: '{safe_faq}'
         })
         PUBLISHED_FILE.write_text(json.dumps(published, indent=2), encoding="utf-8")
 
+        rss_url = update_rss_feed(published)
         indexnow_status = ping_indexnow(live_url)
+        devto_status = crosspost_devto(seo_title, body_md, live_url, target["pillar"])
+        hashnode_status = crosspost_hashnode(seo_title, body_md, live_url)
         backfill_note = f"\n🎨 {backfilled} old post(s) also upgraded with visuals!" if backfilled else ""
         send_telegram(
             f"🚀 Autopilot Published Live on HookAndFlow!\n\n"
             f"Title: {seo_title}\n"
             f"Words: {word_count} | Visuals: Cover + Flowchart + Benchmark Chart\n"
             f"Live URL: {live_url}\n"
-            f"Indexing: {indexnow_status}{backfill_note}{healed_note}\n\n"
+            f"Indexing: {indexnow_status}{backfill_note}{healed_note}\n"
+            f"RSS Feed: {rss_url}\n"
+            f"Auto-Traffic: {devto_status} | {hashnode_status}\n\n"
             f"Groq Editor: {critic[:220]}\n\n"
-            f"📣 Traffic Copy (Pinterest):\n{social_pin[:280]}\n\n"
-            f"📣 Traffic Copy (X / LinkedIn):\n{social_post[:320]}"
+            f"📣 Bonus Copy (Pinterest / X):\n{social_post[:320]}"
         )
         print(f"Auto-published {final_slug}.md + 3 SVGs + IndexNow")
     else:
