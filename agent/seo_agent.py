@@ -96,7 +96,7 @@ def call_groq_critic(draft_text: str) -> str:
     res = http_json(
         "https://api.groq.com/openai/v1/chat/completions",
         {
-            "model": "qwen/qwen3-32b",
+            "model": "openai/gpt-oss-120b",
             "temperature": 0.2,
             "messages": [
                 {
