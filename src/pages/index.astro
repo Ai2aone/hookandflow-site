@@ -5,28 +5,147 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+const featured = posts[0];
+const restPosts = posts.slice(1);
+const getReadTime = (body: string) => Math.max(3, Math.ceil((body || '').split(/\s+/).length / 220));
 ---
 <BaseLayout
   title="No-Code & AI Workflow Automation Guides"
   description="Practical n8n, Make, webhook troubleshooting, and budget AI agent workflows for solopreneurs and small teams."
 >
-  <section style="margin-bottom: 2.5rem;">
-    <h1>Build Lean Automations Without Bloated SaaS Bills</h1>
-    <p style="color: var(--muted); font-size: 1.08rem;">
-      Hands-on tutorials, tool pricing breakdowns, webhook error fixes, and ready-to-import AI workflows for US, UK, and global solo builders.
+  <!-- Editorial Hero -->
+  <section style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%); color:#fff; border-radius:20px; padding:2.75rem 2rem; margin-bottom:2.5rem; box-shadow: var(--shadow-md);">
+    <span class="badge" style="background:rgba(56,189,248,0.18);color:#7dd3fc;margin-bottom:1rem;">
+      ⚡ 2026 Verified Automation Playbooks
+    </span>
+    <h1 style="color:#fff;font-size:clamp(1.9rem, 4vw, 2.85rem);margin:0 0 0.85rem;max-width:740px;">
+      Build Lean Automations Without Bloated SaaS Bills
+    </h1>
+    <p style="color:#cbd5e1;font-size:1.08rem;max-width:660px;margin:0 0 1.6rem;">
+      Deep tool pricing benchmarks, production webhook fixes, and copy-paste AI workflow architectures for solopreneurs and small teams.
     </p>
+    <div style="display:flex;flex-wrap:wrap;gap:1.25rem;font-size:0.88rem;color:#e2e8f0;">
+      <span>✅ Real Pricing Tables</span>
+      <span>🔧 Tested Error Fixes</span>
+      <span>🤖 Free-Tier AI Stacks</span>
+    </div>
   </section>
 
-  <h2>Latest Automation Guides</h2>
-  {posts.map((post) => (
-    <article class="card">
-      <div class="meta">
-        {post.data.pillar} &middot; {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+  <!-- Featured Latest Post -->
+  {featured && (
+    <section style="margin-bottom:3rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <h2 style="margin:0;font-size:1.35rem;">Featured Guide</h2>
+        <a href="/blog" style="font-size:0.9rem;font-weight:600;">View all guides &rarr;</a>
       </div>
-      <h3 style="margin: 0.25rem 0 0.5rem;">
-        <a href={`/blog/${post.slug}`}>{post.data.title}</a>
-      </h3>
-      <p style="margin: 0; color: var(--muted);">{post.data.description}</p>
-    </article>
-  ))}
+      <article style="background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));">
+        <a href={`/blog/${featured.slug}`} style="display:block;">
+          <img
+            src={featured.data.coverImage || '/images/default-cover.svg'}
+            alt={featured.data.title}
+            style="width:100%;height:100%;min-height:240px;object-fit:cover;"
+          />
+        </a>
+        <div style="padding:1.75rem 2rem;display:flex;flex-direction:column;justify-content:center;">
+          <div>
+            <span class="badge">{featured.data.pillar}</span>
+          </div>
+          <h3 style="font-size:1.55rem;margin:0.85rem 0 0.7rem;">
+            <a href={`/blog/${featured.slug}`} style="color:var(--text);">{featured.data.title}</a>
+          </h3>
+          <p style="color:var(--muted);margin:0 0 1.25rem;font-size:0.98rem;">
+            {featured.data.description}
+          </p>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.86rem;color:var(--muted);">
+            <span>{featured.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })} &middot; {getReadTime(featured.body)} min read</span>
+            <a href={`/blog/${featured.slug}`} style="font-weight:700;color:var(--accent);">Read Guide &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  )}
+
+  <!-- Category Filter + Latest Articles Grid -->
+  <section>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+      <h2 style="margin:0;font-size:1.35rem;">Latest Automation Guides</h2>
+      <div id="pillar-filters" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Pillar 1">Stacks &amp; Pricing</button>
+        <button class="filter-btn" data-filter="Pillar 2">Webhooks &amp; Fixes</button>
+        <button class="filter-btn" data-filter="Pillar 3">AI Agents</button>
+      </div>
+    </div>
+
+    <div class="grid-3" id="posts-grid">
+      {(restPosts.length ? restPosts : posts).map((post) => (
+        <article class="post-card" data-pillar={post.data.pillar}>
+          <a href={`/blog/${post.slug}`}>
+            <img
+              class="post-card-img"
+              src={post.data.coverImage || '/images/default-cover.svg'}
+              alt={post.data.title}
+              loading="lazy"
+            />
+          </a>
+          <div class="post-card-body">
+            <div><span class="badge">{post.data.pillar}</span></div>
+            <h3 class="post-card-title">
+              <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+            </h3>
+            <p class="post-card-desc">{post.data.description}</p>
+            <div class="post-card-meta">
+              <span>{post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+              <span>{getReadTime(post.body)} min read</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="margin-top:3.5rem;background:#eff6ff;border:1px solid #bfdbfe;border-radius:16px;padding:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;">
+    <div style="max-width:620px;">
+      <h3 style="margin:0 0 0.4rem;font-size:1.3rem;">Want Ready-to-Import n8n &amp; AI Workflow Templates?</h3>
+      <p style="margin:0;color:var(--text-body);font-size:0.95rem;">
+        Browse our verified step-by-step blueprints covering webhook debugging, free-tier LLM pipelines, and zero-cost automation stacks.
+      </p>
+    </div>
+    <a href="/blog" style="background:var(--accent);color:#fff;padding:0.75rem 1.35rem;border-radius:10px;font-weight:700;font-size:0.95rem;">Explore All Guides &rarr;</a>
+  </section>
+
+  <style>
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+  </style>
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#posts-grid .post-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter') || 'all';
+        cards.forEach((card) => {
+          const p = card.getAttribute('data-pillar') || '';
+          (card as HTMLElement).style.display = (filter === 'all' || p.includes(filter)) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
 </BaseLayout>
