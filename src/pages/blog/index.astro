@@ -5,21 +5,41 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+const getReadTime = (body: string) => Math.max(3, Math.ceil((body || '').split(/\s+/).length / 220));
 ---
 <BaseLayout
   title="All Automation Guides"
   description="Complete library of n8n, Make, webhook fixes, and AI agent workflow tutorials on HookAndFlow."
 >
-  <h1>All Automation Guides</h1>
-  {posts.map((post) => (
-    <article class="card">
-      <div class="meta">
-        {post.data.pillar} &middot; {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-      </div>
-      <h2 style="margin: 0.25rem 0 0.5rem; border: none; padding: 0; font-size: 1.25rem;">
-        <a href={`/blog/${post.slug}`}>{post.data.title}</a>
-      </h2>
-      <p style="margin: 0; color: var(--muted);">{post.data.description}</p>
-    </article>
-  ))}
+  <div style="margin-bottom:2rem;">
+    <span class="badge">Knowledge Library</span>
+    <h1 style="font-size:2.1rem;margin:0.6rem 0 0.5rem;">All Automation Guides ({posts.length})</h1>
+    <p style="color:var(--muted);margin:0;">Every tutorial is grounded in current 2026 pricing, real API quotas, and copyable configs.</p>
+  </div>
+
+  <div class="grid-3">
+    {posts.map((post) => (
+      <article class="post-card">
+        <a href={`/blog/${post.slug}`}>
+          <img
+            class="post-card-img"
+            src={post.data.coverImage || '/images/default-cover.svg'}
+            alt={post.data.title}
+            loading="lazy"
+          />
+        </a>
+        <div class="post-card-body">
+          <div><span class="badge">{post.data.pillar}</span></div>
+          <h2 class="post-card-title" style="border:none;padding:0;">
+            <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+          </h2>
+          <p class="post-card-desc">{post.data.description}</p>
+          <div class="post-card-meta">
+            <span>{post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+            <span>{getReadTime(post.body)} min read</span>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
 </BaseLayout>
