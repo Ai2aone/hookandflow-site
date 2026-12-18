@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+<BaseLayout
+  title="No-Code & AI Workflow Automation Guides"
+  description="Practical n8n, Make, webhook troubleshooting, and budget AI agent workflows for solopreneurs and small teams."
+>
+  <section style="margin-bottom: 2.5rem;">
+    <h1>Build Lean Automations Without Bloated SaaS Bills</h1>
+    <p style="color: var(--muted); font-size: 1.08rem;">
+      Hands-on tutorials, tool pricing breakdowns, webhook error fixes, and ready-to-import AI workflows for US, UK, and global solo builders.
+    </p>
+  </section>
+
+  <h2>Latest Automation Guides</h2>
+  {posts.map((post) => (
+    <article class="card">
+      <div class="meta">
+        {post.data.pillar} &middot; {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+      </div>
+      <h3 style="margin: 0.25rem 0 0.5rem;">
+        <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+      </h3>
+      <p style="margin: 0; color: var(--muted);">{post.data.description}</p>
+    </article>
+  ))}
+</BaseLayout>
