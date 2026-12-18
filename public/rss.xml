@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HookAndFlow — No-Code &amp; AI Workflow Automation</title>
+    <link>https://hookandflow-site.airaone4329.workers.dev</link>
+    <description>Practical n8n, Make, webhook, and AI automation blueprints for solopreneurs and small teams.</description>
+    <language>en-us</language>
+    <atom:link href="https://hookandflow-site.airaone4329.workers.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Best Free Zapier Alternatives with Webhooks in 2026</title>
+      <link>https://hookandflow-site.airaone4329.workers.dev/blog/best-free-zapier-alternatives-webhooks</link>
+      <guid isPermaLink="true">https://hookandflow-site.airaone4329.workers.dev/blog/best-free-zapier-alternatives-webhooks</guid>
+      <description>Discover the best free Zapier alternatives with native webhook support for solopreneurs and small teams in 2026.</description>
+      <pubDate>Fri, 18 Dec 2026 08:40:00 +0000</pubDate>
+      <enclosure url="https://hookandflow-site.airaone4329.workers.dev/images/best-free-zapier-alternatives-webhooks-cover.svg" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>n8n vs Make vs Zapier Pricing for Small Teams</title>
+      <link>https://hookandflow-site.airaone4329.workers.dev/blog/n8n-vs-make-vs-zapier-pricing-small-teams</link>
+      <guid isPermaLink="true">https://hookandflow-site.airaone4329.workers.dev/blog/n8n-vs-make-vs-zapier-pricing-small-teams</guid>
+      <description>Verified 2026 pricing comparison of n8n, Make, and Zapier for lean teams and solopreneurs.</description>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+      <enclosure url="https://hookandflow-site.airaone4329.workers.dev/images/n8n-vs-make-vs-zapier-pricing-small-teams-cover.svg" type="image/svg+xml" />
+    </item>
+  </channel>
+</rss>
