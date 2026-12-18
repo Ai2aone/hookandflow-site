@@ -9,6 +9,7 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     pillar: z.string().default('Automation Guides'),
     targetKeyword: z.string().optional(),
+    coverImage: z.string().optional(),
     faqSchema: z.string().optional(),
   }),
 });
