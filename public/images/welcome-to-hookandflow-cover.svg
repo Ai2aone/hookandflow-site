@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <!-- Decorative workflow nodes -->
+  <g opacity="0.22" stroke="#ffffff" stroke-width="2.5" fill="none">
+    <path d="M 780 180 C 860 180, 860 280, 940 280" stroke-dasharray="6 6"/>
+    <path d="M 940 280 C 1020 280, 1020 390, 1090 390"/>
+    <rect x="700" y="145" width="80" height="70" rx="16" fill="rgba(255,255,255,0.12)"/>
+    <rect x="940" y="245" width="80" height="70" rx="16" fill="rgba(255,255,255,0.18)"/>
+    <rect x="1080" y="355" width="80" height="70" rx="16" fill="rgba(255,255,255,0.12)"/>
+    <circle cx="740" cy="180" r="14" fill="#38bdf8"/>
+    <circle cx="980" cy="280" r="14" fill="#34d399"/>
+    <circle cx="1120" cy="390" r="14" fill="#a78bfa"/>
+  </g>
+  <!-- Brand pill -->
+  <rect x="72" y="68" width="230" height="44" rx="22" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)"/>
+  <circle cx="98" cy="90" r="7" fill="#38bdf8"/>
+  <text x="116" y="96" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">HookAndFlow</text>
+  <!-- Pillar tag -->
+  <rect x="72" y="155" width="380" height="38" rx="8" fill="rgba(56,189,248,0.18)" stroke="rgba(56,189,248,0.45)"/>
+  <text x="90" y="180" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#7dd3fc">Pillar 1: Budget Automation Stacks</text>
+  <!-- Title -->
+  <text x="72" y="280" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="54" font-weight="800" fill="#ffffff">Build a $0/Month Automation Stack</text>
+  <text x="72" y="352" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="54" font-weight="800" fill="#e2e8f0">in 2026</text>
+  <!-- Footer meta -->
+  <text x="72" y="548" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="500" fill="#cbd5e1">Verified 2026 Blueprint  •  Tables, JSON &amp; Step-by-Step Setup</text>
+</svg>
