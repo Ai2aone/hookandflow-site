@@ -78,7 +78,7 @@ def tavily_search(query: str) -> str:
 
 def call_gemini(prompt: str, json_mode: bool = True) -> str:
     api_key = os.environ["GEMINI_API_KEY"].strip()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     gen_cfg = {"temperature": 0.4}
     if json_mode:
         gen_cfg["responseMimeType"] = "application/json"
