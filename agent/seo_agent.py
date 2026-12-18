@@ -152,7 +152,7 @@ STRICT OUTPUT FORMAT (return ONLY valid JSON, no markdown code fences):
 }}"""
 
     raw = call_gemini(prompt, json_mode=True)
-    draft = json.loads(raw)
+    draft = json.loads(raw, strict=False)
 
     print("Waiting 15 seconds (free-tier rate-limit guard)...")
     time.sleep(15)
