@@ -1,0 +1,37 @@
+name: 3. Weekly Keyword Researcher (Sunday)
+
+on:
+  schedule:
+    - cron: '30 5 * * 0' # 11:00 AM IST every Sunday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  research-keywords:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Discover 5 Fresh Keywords
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 agent/seo_agent.py research
+
+      - name: Save New Keywords
+        run: |
+          git config user.name "HookAndFlow SEO Agent"
+          git config user.email "agent@hookandflow.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "Agent: Add 5 fresh weekly keywords"
+          git push
