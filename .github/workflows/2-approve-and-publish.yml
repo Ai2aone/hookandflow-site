@@ -1,0 +1,34 @@
+name: 2. Approve & Publish Pending Draft (1-Tap)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Publish Draft to Blog
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://hookandflow.com' }}
+        run: python3 agent/seo_agent.py publish
+
+      - name: Commit Published Post (Auto-Deploys Cloudflare Pages)
+        run: |
+          git config user.name "HookAndFlow SEO Agent"
+          git config user.email "agent@hookandflow.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "Publish: Approved SEO article"
+          git push
