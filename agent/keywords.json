@@ -268,5 +268,50 @@
     "monetization_hook": "Gumroad cost-tracker Sheet",
     "slug": "track-llm-token-usage-api-costs-google-sheets",
     "status": "Queued"
+  },
+  {
+    "id": "KW-31",
+    "keyword": "how to bypass native ai step markups in n8n and make",
+    "pillar": "AI Workflow Automation",
+    "intent": "High-intent technical",
+    "monetization_hook": "Compare direct API cost savings vs platform markups for high-volume workflows",
+    "slug": "bypass-native-ai-step-markups-n8n-make",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-32",
+    "keyword": "n8n execution billing vs make credits for multi-step workflows",
+    "pillar": "No-Code Platform Comparison",
+    "intent": "Commercial comparison",
+    "monetization_hook": "Highlight how execution-based pricing reduces costs for long, complex workflows",
+    "slug": "n8n-execution-billing-vs-make-credits",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-33",
+    "keyword": "self hosted n8n concurrency limits and server sizing guide",
+    "pillar": "Self-Hosted Infrastructure",
+    "intent": "Informational/Technical",
+    "monetization_hook": "Promote budget VPS setup and resource optimization for scaling self-hosted instances",
+    "slug": "self-hosted-n8n-concurrency-limits-server-sizing",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-34",
+    "keyword": "how to build multi-step AI agent workflows without per-call markups",
+    "pillar": "Advanced AI Automations",
+    "intent": "High-intent tactical",
+    "monetization_hook": "Showcase direct API integration templates using HTTP request nodes to slash LLM bills",
+    "slug": "multi-step-ai-agent-workflows-without-markups",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-35",
+    "keyword": "migrating high-volume zapier tasks to n8n execution pricing",
+    "pillar": "Migration & Cost Optimization",
+    "intent": "Commercial intent",
+    "monetization_hook": "Calculate ROI of moving away from task-based pricing for scaling automation agencies",
+    "slug": "migrating-zapier-tasks-to-n8n-execution-pricing",
+    "status": "Queued"
   }
 ]
