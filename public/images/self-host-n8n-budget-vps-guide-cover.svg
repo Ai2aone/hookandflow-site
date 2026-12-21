@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="82%" cy="28%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#orb)"/>
+
+  <!-- Right-side Automation Node Graphic -->
+  <g transform="translate(765, 115)">
+    <rect x="0" y="0" width="370" height="400" rx="24" fill="rgba(15,23,42,0.58)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+    <circle cx="30" cy="28" r="5" fill="#f87171"/>
+    <circle cx="48" cy="28" r="5" fill="#fbbf24"/>
+    <circle cx="66" cy="28" r="5" fill="#34d399"/>
+    <text x="92" y="33" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#94a3b8">workflow.blueprint.json</text>
+    <line x1="0" y1="52" x2="370" y2="52" stroke="rgba(255,255,255,0.1)"/>
+
+    <!-- Node 1 -->
+    <rect x="28" y="76" width="314" height="68" rx="14" fill="rgba(255,255,255,0.08)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="44" y="92" width="36" height="36" rx="10" fill="#38bdf8" fill-opacity="0.22"/>
+    <path d="M64 100 L56 112 H63 L60 121 L70 109 H63 Z" fill="#38bdf8"/>
+    <text x="94" y="108" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#ffffff">1. Webhook / Trigger</text>
+    <text x="94" y="128" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">Real-time event capture</text>
+
+    <line x1="185" y1="144" x2="185" y2="174" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- Node 2 -->
+    <rect x="28" y="174" width="314" height="68" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <rect x="44" y="190" width="36" height="36" rx="10" fill="#ffffff" fill-opacity="0.16"/>
+    <circle cx="62" cy="208" r="8" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+    <circle cx="62" cy="208" r="3" fill="#38bdf8"/>
+    <text x="94" y="206" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#ffffff">2. AI / Logic Transform</text>
+    <text x="94" y="226" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">Structured routing &amp; checks</text>
+
+    <line x1="185" y1="242" x2="185" y2="272" stroke="#34d399" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- Node 3 -->
+    <rect x="28" y="272" width="314" height="68" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="44" y="288" width="36" height="36" rx="10" fill="#34d399" fill-opacity="0.25"/>
+    <path d="M54 307 L60 313 L72 300" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="94" y="304" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#ffffff">3. Automated Delivery</text>
+    <text x="94" y="324" font-family="Inter, sans-serif" font-size="12" fill="#a7f3d0">Zero-touch production output</text>
+
+    <text x="28" y="376" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#94a3b8">● VERIFIED 2026 STACK  •  ZERO BLOAT</text>
+  </g>
+
+  <!-- Brand Pill -->
+  <rect x="68" y="60" width="224" height="42" rx="21" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)"/>
+  <circle cx="92" cy="81" r="7" fill="#38bdf8"/>
+  <text x="110" y="87" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">HookAndFlow</text>
+
+  <!-- Pillar Badge -->
+  <rect x="68" y="138" width="420" height="36" rx="9" fill="rgba(255,255,255,0.12)"/>
+  <text x="84" y="162" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#38bdf8">Pillar 1: Budget Automation Stacks</text>
+
+  <!-- Headline -->
+  <text x="68" y="256" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="48" font-weight="800" fill="#ffffff">How to Self-Host n8n on a</text>
+  <text x="68" y="320" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="48" font-weight="800" fill="#e2e8f0">Budget VPS Step by Step</text>
+  <text x="68" y="384" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="48" font-weight="800" fill="#cbd5e1"></text>
+
+  <!-- Footer Metadata Chips -->
+  <rect x="68" y="520" width="190" height="38" rx="10" fill="rgba(255,255,255,0.1)"/>
+  <text x="86" y="544" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#f8fafc">✓ 2026 Verified Data</text>
+  <rect x="272" y="520" width="215" height="38" rx="10" fill="rgba(255,255,255,0.1)"/>
+  <text x="290" y="544" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#f8fafc">⚡ Workflow Blueprint</text>
+  <rect x="501" y="520" width="190" height="38" rx="10" fill="rgba(255,255,255,0.1)"/>
+  <text x="519" y="544" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#f8fafc">📊 Cost Breakdown</text>
+</svg>
