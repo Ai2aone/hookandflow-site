@@ -7,6 +7,14 @@
     <language>en-us</language>
     <atom:link href="https://hookandflow-site.airaone4329.workers.dev/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Make.com Operations vs n8n Executions Cost Breakdown</title>
+      <link>https://hookandflow-site.airaone4329.workers.dev/blog/make-operations-vs-n8n-executions-cost</link>
+      <guid isPermaLink="true">https://hookandflow-site.airaone4329.workers.dev/blog/make-operations-vs-n8n-executions-cost</guid>
+      <description>Compare Make.com credit pricing and n8n execution fees. Analyze self-hosted savings, scaling limits, and TCO math for small teams.</description>
+      <pubDate>Wed, 23 Dec 2026 04:30:00 +0000</pubDate>
+      <enclosure url="https://hookandflow-site.airaone4329.workers.dev/images/make-operations-vs-n8n-executions-cost-cover.svg" type="image/svg+xml" />
+    </item>
+    <item>
       <title>How to Self-Host n8n on a Budget VPS Step by Step</title>
       <link>https://hookandflow-site.airaone4329.workers.dev/blog/self-host-n8n-budget-vps-guide</link>
       <guid isPermaLink="true">https://hookandflow-site.airaone4329.workers.dev/blog/self-host-n8n-budget-vps-guide</guid>

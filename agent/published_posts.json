@@ -1,5 +1,13 @@
 [
   {
+    "title": "Make.com Operations vs n8n Executions Cost Breakdown",
+    "description": "Compare Make.com credit pricing and n8n execution fees. Analyze self-hosted savings, scaling limits, and TCO math for small teams.",
+    "url": "https://hookandflow-site.airaone4329.workers.dev/blog/make-operations-vs-n8n-executions-cost",
+    "keyword": "Make.com operations vs n8n executions cost breakdown",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "date": "2026-12-23"
+  },
+  {
     "title": "How to Self-Host n8n on a Budget VPS Step by Step",
     "description": "Learn how to self-host n8n on a budget VPS step by step for $4-$5/month. Remove execution limits and scale your automations affordably.",
     "url": "https://hookandflow-site.airaone4329.workers.dev/blog/self-host-n8n-budget-vps-guide",
