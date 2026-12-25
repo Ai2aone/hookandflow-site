@@ -7,6 +7,14 @@
     <language>en-us</language>
     <atom:link href="https://hookandflow-site.airaone4329.workers.dev/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Free Automation Stack for Solo Freelancers Under $10/Month</title>
+      <link>https://hookandflow-site.airaone4329.workers.dev/blog/free-automation-stack-solo-freelancers</link>
+      <guid isPermaLink="true">https://hookandflow-site.airaone4329.workers.dev/blog/free-automation-stack-solo-freelancers</guid>
+      <description>Build a robust automation stack for solo freelancers under $10/month using Make, Google Sheets, and free APIs. Scale without enterprise SaaS bloat.</description>
+      <pubDate>Fri, 25 Dec 2026 04:30:00 +0000</pubDate>
+      <enclosure url="https://hookandflow-site.airaone4329.workers.dev/images/free-automation-stack-solo-freelancers-cover.svg" type="image/svg+xml" />
+    </item>
+    <item>
       <title>Make.com Operations vs n8n Executions Cost Breakdown</title>
       <link>https://hookandflow-site.airaone4329.workers.dev/blog/make-operations-vs-n8n-executions-cost</link>
       <guid isPermaLink="true">https://hookandflow-site.airaone4329.workers.dev/blog/make-operations-vs-n8n-executions-cost</guid>

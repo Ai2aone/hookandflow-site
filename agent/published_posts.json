@@ -1,5 +1,13 @@
 [
   {
+    "title": "Free Automation Stack for Solo Freelancers Under $10/Month",
+    "description": "Build a robust automation stack for solo freelancers under $10/month using Make, Google Sheets, and free APIs. Scale without enterprise SaaS bloat.",
+    "url": "https://hookandflow-site.airaone4329.workers.dev/blog/free-automation-stack-solo-freelancers",
+    "keyword": "Free automation stack for solo freelancers under $10/month",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "date": "2026-12-25"
+  },
+  {
     "title": "Make.com Operations vs n8n Executions Cost Breakdown",
     "description": "Compare Make.com credit pricing and n8n execution fees. Analyze self-hosted savings, scaling limits, and TCO math for small teams.",
     "url": "https://hookandflow-site.airaone4329.workers.dev/blog/make-operations-vs-n8n-executions-cost",
