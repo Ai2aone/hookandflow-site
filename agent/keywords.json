@@ -313,5 +313,50 @@
     "monetization_hook": "Calculate ROI of moving away from task-based pricing for scaling automation agencies",
     "slug": "migrating-zapier-tasks-to-n8n-execution-pricing",
     "status": "Queued"
+  },
+  {
+    "id": "KW-36",
+    "keyword": "how to migrate make.com scenarios to n8n to cut credit costs",
+    "pillar": "Platform Migration",
+    "intent": "High-intent commercial migration",
+    "monetization_hook": "Promote HookAndFlow's migration agency service and cost-saving calculator",
+    "slug": "migrate-make-com-scenarios-to-n8n",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-37",
+    "keyword": "self-hosted n8n server sizing guide for high volume AI workflows",
+    "pillar": "Infrastructure & Self-Hosting",
+    "intent": "Technical decision-making",
+    "monetization_hook": "Recommend optimized cloud hosting templates and setup guides",
+    "slug": "self-hosted-n8n-server-sizing-guide",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-38",
+    "keyword": "n8n sub workflows pricing and execution limit rules explained",
+    "pillar": "Cost Optimization",
+    "intent": "Informational with buying context",
+    "monetization_hook": "Offer modular workflow architecture consulting blueprints",
+    "slug": "n8n-sub-workflows-pricing-and-execution-limits",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-39",
+    "keyword": "hire n8n expert vs agency pricing rates for 2027",
+    "pillar": "Outsourcing & Services",
+    "intent": "Commercial hiring intent",
+    "monetization_hook": "Direct traffic to HookAndFlow's expert workflow development services",
+    "slug": "hire-n8n-expert-agency-pricing-rates",
+    "status": "Queued"
+  },
+  {
+    "id": "KW-40",
+    "keyword": "zapier mcp tool calls pricing and billing limits guide",
+    "pillar": "AI Tooling & Billing",
+    "intent": "Transactional / Research",
+    "monetization_hook": "Show how n8n handles local Ollama and multi-model AI steps without extra markup",
+    "slug": "zapier-mcp-tool-calls-pricing-limits",
+    "status": "Queued"
   }
 ]
