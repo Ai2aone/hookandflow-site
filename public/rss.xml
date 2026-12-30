@@ -7,6 +7,14 @@
     <language>en-us</language>
     <atom:link href="https://hookandflow-site.airaone4329.workers.dev/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>n8n Cloud vs Self-Hosted: Hidden Limits &amp; True Costs Compared</title>
+      <link>https://hookandflow-site.airaone4329.workers.dev/blog/n8n-cloud-vs-self-hosted-limits</link>
+      <guid isPermaLink="true">https://hookandflow-site.airaone4329.workers.dev/blog/n8n-cloud-vs-self-hosted-limits</guid>
+      <description>Compare n8n Cloud and self-hosted n8n hidden execution limits, pricing math, data privacy, and server requirements for solopreneurs.</description>
+      <pubDate>Wed, 30 Dec 2026 04:30:00 +0000</pubDate>
+      <enclosure url="https://hookandflow-site.airaone4329.workers.dev/images/n8n-cloud-vs-self-hosted-limits-cover.svg" type="image/svg+xml" />
+    </item>
+    <item>
       <title>Free Automation Stack for Solo Freelancers Under $10/Month</title>
       <link>https://hookandflow-site.airaone4329.workers.dev/blog/free-automation-stack-solo-freelancers</link>
       <guid isPermaLink="true">https://hookandflow-site.airaone4329.workers.dev/blog/free-automation-stack-solo-freelancers</guid>

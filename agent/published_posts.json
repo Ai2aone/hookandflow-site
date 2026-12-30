@@ -1,5 +1,13 @@
 [
   {
+    "title": "n8n Cloud vs Self-Hosted: Hidden Limits & True Costs Compared",
+    "description": "Compare n8n Cloud and self-hosted n8n hidden execution limits, pricing math, data privacy, and server requirements for solopreneurs.",
+    "url": "https://hookandflow-site.airaone4329.workers.dev/blog/n8n-cloud-vs-self-hosted-limits",
+    "keyword": "n8n Cloud vs self-hosted n8n: hidden limits compared",
+    "pillar": "Pillar 1: Budget Automation Stacks",
+    "date": "2026-12-30"
+  },
+  {
     "title": "Free Automation Stack for Solo Freelancers Under $10/Month",
     "description": "Build a robust automation stack for solo freelancers under $10/month using Make, Google Sheets, and free APIs. Scale without enterprise SaaS bloat.",
     "url": "https://hookandflow-site.airaone4329.workers.dev/blog/free-automation-stack-solo-freelancers",
